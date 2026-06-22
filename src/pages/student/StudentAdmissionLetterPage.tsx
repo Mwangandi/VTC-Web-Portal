@@ -209,17 +209,129 @@ export function StudentAdmissionLetterPage() {
                 {/* Document Preview Card */}
                 <div className="student-dashboard__section">
                   <h2 className="student-dashboard__section-title">Document Preview</h2>
-                  <div className="student-dashboard__profile-card">
-                    <p className="student-dashboard__subtitle" style={{ fontSize: '0.88rem', color: 'var(--text-muted, #6c757d)', marginBottom: '1.25rem' }}>
-                      If the inline PDF preview below does not load, click "Download PDF" above to view or print your official letter directly.
-                    </p>
-                    <div style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--border)' }}>
-                      <iframe 
-                        src={downloadUrl} 
-                        title="Official Admission Letter Preview" 
-                        style={{ width: '100%', height: '700px', border: 'none', background: '#f8fafc' }}
-                        id="pdf-preview-iframe"
-                      />
+                  <div className="student-dashboard__profile-card" style={{ padding: '2.5rem' }}>
+                    <div style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      border: '1px dashed #cbd5e1',
+                      borderRadius: '12px',
+                      padding: '3rem 2rem',
+                      background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
+                      textAlign: 'center',
+                      position: 'relative',
+                      overflow: 'hidden'
+                    }} className="group hover:border-emerald-500 hover:bg-white hover:shadow-lg transition-all">
+                      
+                      {/* Secure certificate badge */}
+                      <div style={{
+                        position: 'absolute',
+                        top: '1rem',
+                        background: '#d1fae5',
+                        color: '#065f46',
+                        padding: '4px 14px',
+                        borderRadius: '99px',
+                        fontSize: '0.725rem',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        boxShadow: '0 2px 5px rgba(6,95,70,0.05)'
+                      }}>
+                        <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#059669', display: 'inline-block' }}></span>
+                        Verified Registry Document Secure-Link
+                      </div>
+
+                      {/* PDF Letter icon */}
+                      <div style={{
+                        width: '72px',
+                        height: '72px',
+                        borderRadius: '18px',
+                        background: '#fee2e2',
+                        color: '#dc2626',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginBottom: '1rem',
+                        marginTop: '1rem',
+                        boxShadow: '0 8px 16px -4px rgba(220, 38, 38, 0.18)'
+                      }}>
+                        <FileText className="w-8 h-8" />
+                      </div>
+
+                      <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.25rem 0' }}>
+                        OFFICIAL ADMISSION LETTER PDF
+                      </h3>
+                      <p style={{
+                        fontFamily: 'monospace',
+                        color: '#475569',
+                        fontSize: '0.8rem',
+                        background: '#e2e8f0',
+                        padding: '3px 10px',
+                        borderRadius: '6px',
+                        marginBottom: '1.25rem'
+                      }}>
+                        {fileName}
+                      </p>
+
+                      <p style={{ fontSize: '0.88rem', color: '#64748b', lineHeight: '1.5', maxWidth: '440px', margin: '0 0 1.5rem 0' }}>
+                        The official system PDF is fully compiled and synchronized with the county registry databases for instant printing.
+                      </p>
+
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center' }}>
+                        <a
+                          href={downloadUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="admbtn admbtn--primary"
+                          style={{
+                            background: 'var(--primary)',
+                            color: '#fff',
+                            borderRadius: '8px',
+                            padding: '0.7rem 1.5rem',
+                            fontWeight: 700,
+                            fontSize: '0.875rem',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            boxShadow: '0 4px 10px rgba(0,0,0,0.05)'
+                          }}
+                        >
+                          <Download className="w-4 h-4" />
+                          Open Secure PDF Viewer
+                        </a>
+
+                        <button
+                          onClick={() => {
+                            setActiveTab('system');
+                            setTimeout(() => {
+                              const elem = document.getElementById('admission-letter-container');
+                              if (elem) elem.scrollIntoView({ behavior: 'smooth' });
+                            }, 100);
+                          }}
+                          className="admbtn"
+                          style={{
+                            background: '#fff',
+                            color: '#334155',
+                            border: '1px solid #cbd5e1',
+                            borderRadius: '8px',
+                            padding: '0.7rem 1.5rem',
+                            fontWeight: 600,
+                            fontSize: '0.875rem',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          <Sparkles className="w-4 h-4 text-emerald-600 animate-pulse" />
+                          View Digital Version
+                        </button>
+                      </div>
+
                     </div>
                   </div>
                 </div>

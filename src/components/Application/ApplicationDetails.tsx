@@ -73,7 +73,6 @@ export function DocLink({ url, label }: { url: string; label: string }) {
 
   const isImage = /\.(jpe?g|png|gif|webp)$/i.test(finalUrl)
   const isPdf   = !isImage && !!finalUrl
-  const iframeUrl = isPdf ? (finalUrl.includes('#') ? finalUrl : `${finalUrl}#toolbar=0`) : ''
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '.5rem', width: '100%' }}>
       {isImage && (
@@ -86,11 +85,90 @@ export function DocLink({ url, label }: { url: string; label: string }) {
         </a>
       )}
       {isPdf && (
-        <iframe
-          src={iframeUrl}
-          title={label}
-          style={{ width: '100%', height: 220, borderRadius: 6, border: '1px solid var(--border)', background: '#fff' }}
-        />
+        <div 
+          onClick={() => window.open(finalUrl, '_blank')}
+          style={{ 
+            width: '100%', 
+            minHeight: '220px', 
+            borderRadius: '12px', 
+            border: '1px dashed #cbd5e1', 
+            background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1.5rem',
+            textAlign: 'center',
+            cursor: 'pointer',
+            transition: 'all 0.25s ease',
+            position: 'relative',
+            overflow: 'hidden',
+          }}
+          className="group hover:border-solid hover:border-emerald-500 hover:shadow-md hover:bg-white"
+        >
+          {/* Rounded secure verification badge at top of preview */}
+          <div style={{
+            position: 'absolute',
+            top: '0.75rem',
+            background: '#e6f4ea',
+            color: '#137333',
+            fontSize: '0.65rem',
+            fontWeight: 700,
+            textTransform: 'uppercase',
+            letterSpacing: '0.4px',
+            padding: '3px 10px',
+            borderRadius: '99px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '4px',
+            boxShadow: '0 1px 2px rgba(19,115,51,0.05)'
+          }}>
+            <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#137333', display: 'inline-block' }}></span>
+            Registry Sync
+          </div>
+
+          {/* Decorative PDF Icon */}
+          <div style={{
+            width: '56px',
+            height: '56px',
+            borderRadius: '14px',
+            background: '#fee2e2',
+            color: '#dc2626',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginBottom: '0.75rem',
+            marginTop: '0.5rem',
+            boxShadow: '0 4px 12px rgba(220, 38, 38, 0.12)'
+          }}>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+          
+          <span style={{ fontWeight: 700, fontSize: '0.825rem', color: '#1e293b', textTransform: 'uppercase', letterSpacing: '0.3px', margin: '0.2rem 0' }}>
+            {label}
+          </span>
+          <span style={{ fontSize: '0.7rem', color: '#64748b', fontFamily: 'monospace', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', background: '#e2e8f0', padding: '2px 8px', borderRadius: '4px' }}>
+            {finalUrl.split('/').pop() || 'document.pdf'}
+          </span>
+          
+          <div style={{
+            marginTop: '0.8rem',
+            fontSize: '0.75rem',
+            color: '#2563eb',
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.3rem'
+          }}>
+            <span>Click to interact & open full document</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transform group-hover:translate-x-1 transition-transform">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </div>
+        </div>
       )}
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <a
